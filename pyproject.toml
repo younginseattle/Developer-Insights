@@ -1,0 +1,27 @@
+[project]
+name = "gitkraken-insights"
+version = "0.1.0"
+description = "Read-only prototype of GitKraken Insights: agent-authorship share, cycle time, review latency, rework/conflict rate, complexity-weighted diff size, and cost-per-merged-PR for any public Git/PR history — as a CLI and an MCP server."
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "click>=8.1",
+    "mcp>=1.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+insights = "gitkraken_insights.cli:cli"
+insights-mcp = "gitkraken_insights.mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
